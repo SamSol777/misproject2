@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samantha Solberg | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Pink & Yellow Theme */
+            --primary-color: #ff6b9f; /* vibrant pink */
+            --secondary-color: #ffd54a; /* warm yellow */
+            --accent-color: #ffb3d2; /* soft pink accent */
+            --background-color: #fff7f9; /* very light pink background */
+            --text-color: #2b2b2b; /* dark text for contrast */
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --section-bg: #fff2e6; /* pale warm section bg */
+            --card-bg: #ffffff;
+
+            /* Customizable Fonts */
+            --heading-font: 'Poppins', sans-serif;
+            --body-font: 'Inter', sans-serif;
+        }
+
+            /* Theme notes: edit these variables to customize colors, spacing, and typography */
+            /* --primary-color, --secondary-color, --accent-color, --background-color, --text-color */
+            /* Spacing scale:  --space-1 (4px) .. --space-6 (48px) */
+            :root {
+                --space-1: 4px;
+                --space-2: 8px;
+                --space-3: 16px;
+                --space-4: 24px;
+                --space-5: 32px;
+                --space-6: 48px;
+                --content-width: 1000px;
+                --muted: #6b6b6b;
+            }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--body-font);
+            background: linear-gradient(180deg, var(--background-color) 0%, #fff 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height: 1.6;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: var(--content-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 var(--space-4);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            padding: calc(var(--space-5) + 8px) var(--space-4);
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            background: transparent;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: var(--content-width);
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: var(--space-6) 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            opacity: 1;
+            transform: none;
+            clip-path: polygon(0 0,100% 0,100% 92%,0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-family: var(--heading-font);
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.9s cubic-bezier(.2,.9,.2,1) forwards;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.9s cubic-bezier(.2,.9,.2,1) forwards 0.15s;
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .play-intro {
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-color);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .play-intro:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.16); }
+
+    /* Section Styles */
+        section h2 {
+            font-family: var(--heading-font);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        /* Compact 2x2 Hobbies Layout */
+        .compact-hobbies {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hobby-compact-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hobby-compact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .hobby-icon-compact {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hobby-title-compact {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .hobby-desc-compact {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        /* Responsive for compact hobbies */
+        @media (max-width: 768px) {
+            .compact-hobbies {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .hobby-compact-card {
+                padding: 1rem;
+            }
+        }
+
+    /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .hobbies-detailed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hobby-detailed-card {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            background: white;
+            min-height: 240px;
+        }
+
+        .hobby-img-container {
+            background: #000;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hobby-content {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hobby-content h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .hobby-content p {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hobby-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Card improvements */
+        .card, .hobby-detailed-card, .discover-card, .career-card, .resume-section, .project-item, .hobby-compact-card {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .card:hover, .hobby-detailed-card:hover, .discover-card:hover, .career-card:hover, .project-item:hover, .hobby-compact-card:hover {
+            transform: translateY(-6px) scale(1.005);
+            box-shadow: 0 20px 40px rgba(12,12,12,0.08);
+        }
+
+        /* Hobbies Section */
+        .hobbies-detailed {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hobbies-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hobby-photo {
+            aspect-ratio: 4/3;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .hobby-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .hobby-photo:hover img {
+            transform: scale(1.05);
+        }
+
+        .hobbies-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .hobby-text {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .hobby-text h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin: 0 0 0.75rem 0;
+            font-family: var(--heading-font);
+        }
+
+        .hobby-text p {
+            margin: 0;
+            line-height: 1.5;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hobbies-detailed {
+                padding: 0 0.75rem;
+            }
+
+            .hobbies-photos {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hobbies-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .hobby-text {
+                padding: 1rem;
+            }
+        }        /* Section separators */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent);
+            margin: calc(var(--space-4) * 0.6) 0;
+        }
+
+        /* Headings and text refinement */
+        h2 { font-size: 2.25rem; margin-bottom: var(--space-3); }
+        h3 { font-size: 1.15rem; color: var(--primary-color); margin-bottom: var(--space-2); }
+        h4 { font-size: 1rem; color: var(--muted); margin-bottom: var(--space-2); }
+        p { color: #333; margin-bottom: var(--space-3); }
+
+        ul, ol { margin-left: 1.25rem; margin-bottom: var(--space-3); color: var(--muted); }
+
+        /* Subtle entrance for cards */
+        .visible .card, .visible .hobby-detailed-card, .visible .discover-card, .visible .career-card, .visible .hobby-compact-card {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Hobbies section styling */
+        .hobbies-detailed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .hobby-detailed-card {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            background: white;
+            min-height: 240px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .hobby-detailed-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;  /* Changed from contain to cover */
+            display: block;
+            background: #ffffff; /* Changed from black to white */
+        }
+        
+        .hobby-img-container {
+            background: #ffffff;  /* Changed from black to white */
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hobby-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .hobby-content h3 {
+            margin: 0 0 1rem 0;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+        }
+        
+        .hobby-content p {
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        @media (max-width: 768px) {
+            .hobby-detailed-card {
+                grid-template-columns: 1fr;
+                grid-template-rows: 240px 1fr;
+            }
+            
+            .hobby-img-container {
+                height: 240px;
+            }
+            
+            .hobby-content {
+                padding: 1.5rem;
+            }
+        }
+        .project-item img, .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Make the crossword and game area feel cohesive */
+        #crossword-container { border-radius: 12px; }
+
+        /* Discover Section */
+        .discover-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .discover-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .project-showcase, .adventure-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-item img, .gallery-item img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Resume Section */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-item {
+            background: var(--section-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Career Interests Section */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .career-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .career-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Game Section */
+        .game-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--nav-bg);
+                padding: 1rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            /* stack hero intro content nicely on mobile */
+            .intro-grid { grid-template-columns: 1fr !important; }
+            .hobbies-home { grid-template-columns: 1fr !important; }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 1;
+        }
+
+            /* Helper classes for consistent images and layout */
+            .card-img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
+            .card-img-small { width: 160px; height: 120px; object-fit: cover; border-radius: 8px; }
+            .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+            .home-intro { margin-top: 1.5rem; display: grid; gap: 1.25rem; }
+
+            .download-button { display: inline-flex; gap: 0.6rem; align-items: center; padding: 0.6rem 1rem; background: var(--primary-color); color: #222; border-radius: 999px; text-decoration: none; font-weight: 600; box-shadow: 0 10px 30px rgba(12,12,12,0.08); }
+            .download-button:hover { transform: translateY(-4px); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            font-size: 1.05rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #2b2b2b;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+            box-shadow: 0 8px 20px rgba(255,107,159,0.12);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 28px rgba(255,107,159,0.18);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate(var(--moveX), var(--moveY)) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mouse-follower {
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            z-index: 9999;
+            opacity: 0.5;
+            transition: transform 0.1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Samantha Solberg</a>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Homepage</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
+                <li><a href="#discover">Discover</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#career">Career Interests</a></li>
+                <li><a href="#game">Mini Game</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid" style="display:grid; grid-template-columns: 1fr 420px; gap: var(--space-4); align-items:center;">
+                <div class="hero-left">
+                      <h1 class="hero-title">Samantha Solberg</h1>
+                    <p class="hero-subtitle">Creating digital experiences that matter — marketing, design, and community.</p>
+                                <div style="margin-top:var(--space-4);">
+                                    <a href="#resume" class="cta-button">Explore My Work</a>
+                                </div>
+                </div>
+
+                <aside class="hero-right card" style="padding:1rem;">
+                    <div class="video-card" style="background: rgba(255,255,255,0.02); padding:0.6rem; border-radius:8px;">
+                        <div style="background:#000; height:180px; border-radius:6px; display:flex; align-items:center; justify-content:center;">
+                            <button id="playIntro" class="play-intro">Play Intro</button>
+                        </div>
+                        <p class="lead" style="margin-top:0.75rem; color:var(--muted); font-size: 0.9rem; line-height: 1.4;">Hi! I'm Samantha — a Marketing & Graphic Design student at the University of Minnesota Duluth. I combine creativity and strategy to build visual experiences that connect with people.</p>
+                    </div>
+
+
+                                <!-- hobbies removed per user request -->
+                </aside>
+            </div>
+            <style>
+                /* Hero-specific styles for the new layout */
+                .hero { padding: var(--space-6) 0; min-height: auto; }
+                .hero-grid { align-items: center; }
+                                .hero-title {
+                                    font-size: clamp(2.25rem, 6vw, 4.8rem);
+                                    line-height: 0.95;
+                                    margin: 0 0 var(--space-3) 0;
+                                    font-family: var(--heading-font);
+                                    color: #ffffff !important; /* force plain white title */
+                                    background: none !important;
+                                    -webkit-background-clip: unset !important;
+                                    background-clip: unset !important;
+                                    text-shadow: 0 8px 28px rgba(0,0,0,0.45);
+                                    letter-spacing: -1px;
+                                }
+                .hero-subtitle { font-size: 1.05rem; color: var(--muted); max-width: 56ch; margin-top: 0.6rem; }
+                .hero-left { padding-right: var(--space-4); }
+                .hero-right { box-shadow: 0 18px 40px rgba(12,12,12,0.06); }
+
+                @media (max-width: 920px) {
+                    .hero-grid { grid-template-columns: 1fr; }
+                    .hero-left { order: 2; padding-top: var(--space-3); }
+                    .hero-right { order: 1; }
+                    .hero-title { text-align: left; }
+                }
+            </style>
+        </section>
+
+    <!-- Hobbies Section - Compact 2x2 Layout -->
+    <section id="hobbies" style="padding: 2rem 0">
+        <div class="container">
+            <h2 style="margin-bottom: 2rem; font-size: 2rem;">My Hobbies & Interests</h2>
+            <div class="compact-hobbies">
+                <div class="hobby-compact-card card">
+                    <img src="images/IMG_0875.jpg" alt="Collecting Rocks" style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 0.75rem;">
+                    <div class="hobby-icon-compact">🪨</div>
+                    <h3 class="hobby-title-compact">Collecting Rocks</h3>
+                    <p class="hobby-desc-compact">I bring back rocks from each place I visit instead of souvenirs. My collection includes crystals, stones, and minerals from various locations.</p>
+                </div>
+
+                <div class="hobby-compact-card card">
+                    <img src="images/IMG_0876.jpg" alt="Swimming" style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 0.75rem;">
+                    <div class="hobby-icon-compact">🏊‍♀️</div>
+                    <h3 class="hobby-title-compact">Swimming</h3>
+                    <p class="hobby-desc-compact">A lifelong passion that led me to become a lifeguard and pool manager. Swimming connects me to my community and childhood memories.</p>
+                </div>
+
+                <div class="hobby-compact-card card">
+                    <img src="images/Podcast Art.jpg" alt="Podcasts" style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 0.75rem;">
+                    <div class="hobby-icon-compact">🎧</div>
+                    <h3 class="hobby-title-compact">Podcasts</h3>
+                    <p class="hobby-desc-compact">I prefer podcasts over music. Whether it's comedy, business, or personal development, I love learning from different perspectives and voices.</p>
+                </div>
+
+                <div class="hobby-compact-card card">
+                    <img src="images/IMG_0877.jpg" alt="Driving" style="width: 100%; height: 180px; object-fit: contain; border-radius: 8px; margin-bottom: 0.75rem;">
+                    <div class="hobby-icon-compact">🚗</div>
+                    <h3 class="hobby-title-compact">Driving</h3>
+                    <p class="hobby-desc-compact">Spontaneous drives are my way to unwind and reflect. It's peaceful time to think, often accompanied by podcasts or quiet moments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discover Section -->
+    <section id="discover">
+        <div class="container">
+            <h2>Discover My World</h2>
+
+            <div class="discover-grid" style="display:grid; grid-template-columns: 1fr 420px; gap: var(--space-4); align-items:start;">
+                <!-- Left: Video + Intro -->
+                <div class="discover-left card" style="padding:1.25rem;">
+                    <div class="video-placeholder" style="border-radius:8px; overflow:hidden;">
+                        <video controls style="width:100%; height:260px; object-fit:cover; border-radius:8px; background:#000;">
+                            <source src="videos/UMD Vid - IT.mov" type="video/quicktime">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div style="margin-top:var(--space-3);">
+                        <h3 style="margin-bottom:8px;">Why I Chose UMD</h3>
+                        <p style="margin-bottom:12px;">I chose the University of Minnesota Duluth for its flexibility and strong offerings in both Marketing and Graphic Design. The programs allow me to blend creative practice with strategic thinking — a combination that fits my goals perfectly.</p>
+                        <p style="color:var(--muted);">UMD's small-class environment and supportive faculty let me explore multiple interests without feeling forced to specialize too early. The campus community and the natural surroundings make it a great place to learn and grow.</p>
+                    </div>
+                </div>
+
+                <!-- Right: Quick cards & campus highlights -->
+                <aside class="discover-right" style="display:flex; flex-direction:column; gap:var(--space-3);">
+                    <div class="discover-card card" style="padding:1rem;">
+                        <h4 style="margin-bottom:6px;">What I Like About Duluth</h4>
+                        <p style="color:var(--muted); margin-bottom:0;">The scenery (Lake Superior and the hills), the seasons, and a tight-knit campus vibe. The snow and outdoor life grew on me and now feel like part of home.</p>
+                    </div>
+
+                    <div class="discover-card card" style="padding:1rem;">
+                        <h4 style="margin-bottom:6px;">Quick Campus Highlights</h4>
+                        <div class="mini-cards" style="display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px;">
+                            <div class="mini-card card" style="display:flex; gap:10px; align-items:flex-start; padding:8px;">
+                                <div style="font-size:1.2rem; color:var(--primary-color);">🎱</div>
+                                <div>
+                                    <strong>Billiards</strong>
+                                    <div style="color:var(--muted);">Late-night pool sessions under Lake Superior Hall — an instant community spot.</div>
+                                </div>
+                            </div>
+
+                            <div class="mini-card card" style="display:flex; gap:10px; align-items:flex-start; padding:8px;">
+                                <div style="font-size:1.2rem; color:var(--primary-color);">🏫</div>
+                                <div>
+                                    <strong>LSBE Desk Job</strong>
+                                    <div style="color:var(--muted);">Hands-on administrative experience that built communication and organization skills.</div>
+                                </div>
+                            </div>
+
+                            <div class="mini-card card" style="display:flex; gap:10px; align-items:flex-start; padding:8px;">
+                                <div style="font-size:1.2rem; color:var(--primary-color);">👩‍💼</div>
+                                <div>
+                                    <strong>Women in Business</strong>
+                                    <div style="color:var(--muted);">A supportive network that encourages leadership, mentorship, and professional growth.</div>
+                                </div>
+                            </div>
+
+                            <div class="mini-card card" style="display:flex; gap:10px; align-items:flex-start; padding:8px;">
+                                <div style="font-size:1.2rem; color:var(--primary-color);">🍰</div>
+                                <div>
+                                    <strong>Late Night Sweet Treats</strong>
+                                    <div style="color:var(--muted);">Making cookies, brownies, and other sweet treats with friends during late night study sessions and hangouts — the perfect break from homework!</div>
+                                </div>
+                            </div>
+
+                            <div class="mini-card card" style="display:flex; gap:10px; align-items:flex-start; padding:8px;">
+                                <div style="font-size:1.2rem; color:var(--primary-color);">📚</div>
+                                <div>
+                                    <strong>Study Hangouts</strong>
+                                    <div style="color:var(--muted);">Late night study sessions with friends where we balance learning with laughter, snacks, and making memories that last beyond graduation.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <div class="section-divider" style="margin-top:var(--space-4);"></div>
+        </div>
+        <style>
+            /* Discover-specific responsive tweaks */
+            .discover-grid .card { box-shadow: 0 8px 24px rgba(12,12,12,0.06); }
+            .discover-left h3 { color: var(--primary-color); }
+            @media (max-width: 920px) {
+                .discover-grid { grid-template-columns: 1fr; }
+                .discover-right { order: 2; }
+                .discover-left { order: 1; }
+            }
+        </style>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+        <div class="container">
+            <h2>Resume</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p style="margin-bottom: 1rem; color: var(--muted);">View or download my complete resume below</p>
+                <a href="files/Resume - College Improved  (1).pdf" 
+                   class="download-button" 
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   download="Samantha_Solberg_Resume.pdf"
+                   style="background: var(--primary-color); color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <i class="fas fa-file-pdf"></i>
+                    Download Resume
+                    <span class="sr-only">(PDF)</span>
+                </a>
+                <p style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted);">Click to download or open in a new tab</p>
+            </div>
+            <div class="resume-grid">
+                <div class="resume-section card" style="padding: 1.5rem;">
+                    <h3>Overview</h3>
+                    <p style="color: var(--muted); margin-bottom: 1rem;">Marketing & Graphic Design student at the University of Minnesota Duluth with experience in digital marketing, brand development, and creative design. Passionate about creating engaging visual experiences and building community connections.</p>
+                    <p style="color: var(--muted);">Currently managing operations at a local community pool while pursuing my degree, I've developed strong leadership and project management skills. My combined background in marketing strategy and hands-on design work allows me to approach projects with both creative vision and practical execution.</p>
+                </div>
+                <div class="resume-section card" style="padding: 1.5rem;">
+                    <h3>Key Skills</h3>
+                    <div class="skills-grid" style="gap: 0.75rem;">
+                        <div class="skill-item">Marketing Strategy</div>
+                        <div class="skill-item">Graphic Design</div>
+                        <div class="skill-item">Brand Development</div>
+                        <div class="skill-item">Digital Content</div>
+                        <div class="skill-item">Project Management</div>
+                        <div class="skill-item">Team Leadership</div>
+                        <div class="skill-item">Visual Communication</div>
+                        <div class="skill-item">Social Media</div>
+                        <div class="skill-item">Content Creation</div>
+                        <div class="skill-item">Adobe Creative Suite</div>
+                        <div class="skill-item">Community Management</div>
+                        <div class="skill-item">Event Planning</div>
+                    </div>
+                </div>
+                <!-- Removed leftover resume-download div and pink dot as requested -->
+            </div>
+        </div>
+            <div style="text-align: center; margin-top: 3rem;">
+            <!-- Download resume button removed as requested -->
+    </section>
+
+    <!-- Career Interests Section -->
+    <section id="career">
+        <div class="container">
+            <h2>Career Interests</h2>
+            <div class="career-content" style="max-width:900px; margin:0 auto;">
+                <h3>Two Companies I'm Interested In Working For</h3>
+                <ol>
+                    <li>
+                        <strong>Stryker</strong><br>
+                        <span>📞 Phone: +1 (269) 385-2600</span><br>
+                        <span>📠 Fax: +1 (269) 385-1062</span>
+                    </li>
+                    <li style="margin-top:0.5rem;">
+                        <strong>Black Swan Real Estate</strong><br>
+                        <span>📞 Phone: (507) 218-2071</span><br>
+                        <span>📧 Email: <a href="mailto:leasing@blackswanteam.com">leasing@blackswanteam.com</a></span>
+                    </li>
+                </ol>
+
+                <h3 style="margin-top:1.5rem;">Why I'm Interested in These Opportunities</h3>
+                <h4>Stryker</h4>
+                <p>
+                    Stryker is a highly respected company in the medical technology and hospital equipment industry. I'm drawn to their mission of improving healthcare and making a meaningful impact on people's lives. Since both of my parents work for Mayo Clinic, I've grown up inspired by their dedication to helping others. Working with Stryker would allow me to contribute to that same mission through marketing and communication—helping promote products that truly make a difference in patient care. I hope to pursue an internship with Stryker in the future to gain firsthand experience in healthcare marketing and learn from leaders in the industry.
+                </p>
+
+                <h4>Black Swan Real Estate</h4>
+                <p>
+                    I've always had a passion for homes, design, and architecture. Marketing for a local real estate company like Black Swan would allow me to combine creativity with community engagement. I admire how Black Swan is dedicated to quality property management and strong client relationships. It would be exciting to apply my marketing and design skills to help promote their listings and strengthen their brand presence. I would love to intern with Black Swan in the future to learn more about real estate marketing and gain hands-on experience in the field.
+                </p>
+
+                <h3 style="margin-top:1.5rem;">What Makes Me Qualified for These Positions</h3>
+                <ul>
+                    <li>Pursuing a Marketing and Graphic Design degree at the University of Minnesota Duluth</li>
+                    <li>Strong communication, organization, and teamwork skills developed through academic and professional experiences</li>
+                    <li>Proven leadership and professionalism through my roles in campus organizations like Women in Business and my job with LSBE Advising</li>
+                    <li>A genuine passion for creative marketing and connecting with people through purposeful work</li>
+                </ul>
+
+                <h3 style="margin-top:1.5rem;">How My Skills and Interests Align With Their Needs</h3>
+                <p>
+                    My background in marketing, design, and communication directly supports both companies' goals. At Stryker, I could help create clear, engaging campaigns that make complex healthcare technology more accessible to professionals and clients. At Black Swan, my creative and visual design skills could help showcase properties and strengthen their brand identity through modern marketing approaches.
+                </p>
+
+                <p>
+                    Both companies represent industries I deeply respect, and I'm eager to bring my creativity, motivation, and collaborative mindset to an internship opportunity with either organization in the future.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section id="game">
+        <div class="container">
+            <h2><i class="fas fa-brain"></i> Memory Matching Game</h2>
+            <p>Test your memory and find all the matching pairs!</p>
+            
+            <div class="game-container">
+                <div class="difficulty-selector">
+                    <h3>Choose Difficulty</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy">Easy (3x3)</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium (4x4)</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard (4x5)</button>
+                    </div>
+                </div>
+
+                <div class="game-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-clock"></i> Time</h3>
+                        <div class="value" id="timer">00:00</div>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-star"></i> Moves</h3>
+                        <div class="value" id="moves">0</div>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-trophy"></i> Matches</h3>
+                        <div class="value" id="matches">0</div>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-percentage"></i> Accuracy</h3>
+                        <div class="value" id="accuracy">0%</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="newGameBtn">
+                        <i class="fas fa-play"></i> New Game
+                    </button>
+                    <button class="btn btn-secondary" id="pauseBtn">
+                        <i class="fas id="pauseIcon">Pause</i>
+                    </button>
+                    <button class="btn btn-warning" id="hintBtn">
+                        <i class="fas fa-lightbulb"></i> Hint
+                    </button>
+                </div>
+
+                <div class="game-board" id="gameBoard">
+                    <!-- Cards will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2><i class="fas fa-trophy"></i> Congratulations!</h2>
+            <p>You've completed the memory game!</p>
+            <div id="finalStats"></div>
+            <button class="btn btn-primary" id="playAgainBtn">
+                <i class="fas fa-play"></i> Play Again
+            </button>
+        </div>
+    </div>
+
+    <style>
+        /* Memory Game Styles */
+        .game-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .difficulty-selector {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .difficulty-selector h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .difficulty-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .difficulty-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .game-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: var(--section-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a8a;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #e6c200;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #f6ad55;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #ed8936;
+            transform: translateY(-2px);
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+        }
+
+        .card {
+            aspect-ratio: 1;
+            background: var(--card-bg);
+            border: 3px solid rgba(0,0,0,0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            perspective: 1000px;
+            min-height: 120px;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            cursor: default;
+        }
+
+        .card.mismatch {
+            background: #fed7d7;
+            border-color: #e53e3e;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 2rem;
+        }
+
+        .card-back {
+            background: white;
+            color: var(--text-color);
+            font-size: 2.5rem;
+            transform: rotateY(180deg);
+        }
+
+        .card.matched .card-back {
+            background: var(--secondary-color);
+            color: #111;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .celebration-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: celebrationPop 0.5s ease;
+        }
+
+        @keyframes celebrationPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .celebration h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .celebration p {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-color);
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.8rem;
+            }
+            
+            .card {
+                min-height: 100px;
+            }
+            
+            .card-front, .card-back {
+                font-size: 1.8rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+
+    <style>
+    /* Lightbox and image hover styles */
+    .hobby-photos img, .project-item img, .gallery-item img, .hobby-home-card img, .hobby-detailed-card img, .hobby-compact-card img {
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hobby-photos img:hover, .project-item img:hover, .gallery-item img:hover, .hobby-home-card img:hover, .hobby-detailed-card img:hover, .hobby-compact-card img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .lightbox-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 1rem;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-content {
+        max-width: 100%;
+        max-height: 100%;
+        position: relative;
+    }
+    .lightbox-img {
+        max-width: 90vw;
+        max-height: 80vh;
+        border-radius: 8px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .lightbox-caption {
+        color: #fff;
+        text-align: center;
+        margin-top: 0.5rem;
+    }
+    .lightbox-close {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: var(--primary-color);
+        color: #fff;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+    </style>
+
+    <script src="js/game.js"></script>
+    
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Section Visibility Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section:not(.hero)').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Homepage Intro Video Button
+        const playIntroBtn = document.getElementById('playIntro');
+        if (playIntroBtn) {
+            playIntroBtn.addEventListener('click', () => {
+                // Replace this with a real video embed or open a modal with video
+                alert("Play intro video placeholder. Replace with your video URL or embed.");
+            });
+        }
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelector('.hero-content').style.transform = 
+                `translateY(${scrolled * 0.5}px)`;
+        });
+        
+        /* Lightbox JS: open images in a modal */
+        (function() {
+            function openLightbox(src, alt) {
+                const modal = document.querySelector('.lightbox-modal');
+                const img = modal.querySelector('.lightbox-img');
+                const caption = modal.querySelector('.lightbox-caption');
+                img.src = src;
+                img.alt = alt || '';
+                caption.textContent = alt || '';
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                img.focus();
+            }
+
+            function closeLightbox() {
+                const modal = document.querySelector('.lightbox-modal');
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            // Attach click handlers to gallery images
+            const gallerySelectors = ['.hobby-photos img', '.project-item img', '.gallery-item img', '.hobby-home-card img', '.hobby-detailed-card img', '.hobby-compact-card img'];
+            gallerySelectors.forEach(sel => {
+                document.querySelectorAll(sel).forEach(img => {
+                    img.addEventListener('click', () => openLightbox(img.src, img.alt || img.getAttribute('title')));
+                });
+            });
+
+            // Modal close handlers
+            document.addEventListener('click', (e) => {
+                const modal = document.querySelector('.lightbox-modal');
+                if (!modal) return;
+                if (e.target.classList.contains('lightbox-modal') || e.target.classList.contains('lightbox-close')) {
+                    closeLightbox();
+                }
+            });
+
+            // Keyboard support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+        })();
+    </script>
+    
+    <!-- Lightbox Modal Markup -->
+    <div class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+        <div class="lightbox-content">
+            <button class="lightbox-close" aria-label="Close image">&times;</button>
+            <img class="lightbox-img" src="" alt="" tabindex="0">
+            <div class="lightbox-caption"></div>
+        </div>
+    </div>
+</body>
+</html>
